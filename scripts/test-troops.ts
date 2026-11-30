@@ -52,6 +52,7 @@ test('proxy allowlist：名錄 action 獲放行，白名單同預期公開清單
       'listCourseLinks',
       'listDistrictTroops',
       'listItems',
+      'listPublicWarrants',
       'listVenues',
     ].sort(),
   );
