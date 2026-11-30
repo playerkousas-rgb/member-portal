@@ -140,7 +140,8 @@ test('首頁預設次序：GEMINI 輔助系統與 SCOUT APP STORE 放最後兩�
     ]),
   );
 
-  assert.equal(titles().length, 11);
+  assert.equal(titles().length, 12);
+  assert.ok(titles().includes('查詢委任書'), '首頁應提供委任書狀況查詢入口');
   assert.ok(titles().includes('邀請探訪/出席活動'), '首頁服務卡應改名為「邀請探訪/出席活動」');
   assert.ok(!titles().includes('聯絡區會'), '首頁服務卡不應保留舊名「聯絡區會」');
   const tags = tagsByTitle();

@@ -35,6 +35,11 @@ const SERVICES: readonly ServiceCard[] = [
     tag: '個人紀錄', external: false,
   },
   {
+    id: 'warrants',
+    href: '/warrants', icon: '📜', title: '查詢委任書',
+    tag: '待領／待頒', external: false,
+  },
+  {
     id: 'venue',
     href: '/venue', icon: '🏛', title: '借用區總部',
     tag: '查看／提交', external: false,

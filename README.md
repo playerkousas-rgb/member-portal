@@ -14,6 +14,7 @@
 
 | 頁面 | 公開讀取 | 公開提交 |
 |---|---|---|
+| `/warrants`（查詢委任書） | `listPublicWarrants`（只回傳待領／待頒白名單） | — |
 | `/venue` | `listVenues` | `submitVenueRequest`（必填電郵以寄出確認／入場密碼） |
 | `/stock` | `listItems`（主 Sheet 即時庫存） | `submitStockBatchRequest`（proxy；支援多項一次遞交） |
 | `/training` | `listCourseLinks` | `submitCourseReg` → 每班 Script `addReg` |
@@ -137,11 +138,11 @@ Service worker 另外只快取本站 JS/CSS／圖示／manifest 等靜態檔（�
 
 想即時攞最新資料：前端「↻ 更新數量」／「重試」／「重新載入名錄」會用 `{ fresh: true }`，加 `?refresh=1` 一次過繞過瀏覽器、edge 同 server 快取；本機／自動測試可設 `MEMBER_PORTAL_DISABLE_CACHE=1` 完全停用快取。
 
-## 對接狀態（與 scout-district-portal 共用 GS，本倉最新為 v4.37.2）
+## 對接狀態（與 scout-district-portal 共用 GS，本倉已同步 v4.38.1）
 
 > **每次改動前必做**：先檢查並比較 `playerkousas-rgb/scout-district-portal`（`gs/Code.gs`、`gs/releases/`）同本倉 `backend/gs-releases/` 邊一邊嘅 GS 較新；邊邊新就先同步（詳見 `backend/gs-releases/README.md` 及 `AGENTS.md`）。
 
-已核對 `scout-district-portal`（`70809bb`）已同步 `Code.gs` 至 `v4.37.1`；本倉再基於 `v4.37.1` 輸出 `Code-v4.37.2.gs` 及 `backend/patches/admin-v4.37.2-visit-rename.patch`（服務改名「邀請探訪/出席活動」及自動補建保護 `VisitRequests` 分頁）。健康檢查 `getHealthCheck` 可確認線上實際部署版本。
+本次開始前已檢查管理端 `main`：`gs/Code.gs` 為 `v4.38.1`，已先同步完整快照至 `backend/gs-releases/Code-v4.38.1.gs`。該版包含委任系統公開唯讀 action `listPublicWarrants`。成員端 `/warrants` 只經 `/api/proxy` allowlist 讀取並清洗姓名、旅團、職位、委任到期日期及 `collection`／`presentation` 狀態；姓名精確配對。查無紀錄按委任系統定義表示委任書已過期或未有發出。健康檢查 `getHealthCheck` 可確認線上實際部署版本。
 
 - `/api/proxy` 維持公開 action allowlist，唔會放行管理、私人聯絡、登入或批核 action。
 - `listDistrictTroops` 維持 v1.3 旅→團欄位合約，但 v4.31.0 只回傳已開設支部：`sectionCounts` 省略 0／空白，`units` 排除已關閉支部嘅團。成員頁只顯示有團嘅支部標籤。

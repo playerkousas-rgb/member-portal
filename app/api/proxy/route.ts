@@ -4,6 +4,7 @@ import type { DistrictInfo } from '@/lib/district';
 import { sanitizeTroopsDirectory } from '@/lib/troops';
 import { ReadCache } from '@/lib/readCache';
 import { isVisitReference, prepareVisitRequest, validateVisitRequestDirectory } from '@/lib/visitRequest';
+import { sanitizePublicWarrants } from '@/lib/warrants';
 
 /**
  * 公開成員系統唯一後端入口。
@@ -26,6 +27,7 @@ const GET_ACTIONS = new Set([
   'listItems',
   'listAnnouncements',
   'listDistrictTroops',
+  'listPublicWarrants',
 ]);
 
 /** GET 參數白名單：公開 GET 目前只需 districtCode／action（無額外查詢過濾參數需轉發後台）。 */
@@ -95,6 +97,7 @@ const GET_CACHE_TTL: Record<string, number> = {
   listItems: 15_000,
   listCourseLinks: 60_000,
   listAnnouncements: 60_000,
+  listPublicWarrants: 60_000,
 };
 /** Vercel Edge Network 可以重用嘅秒數；瀏覽器 max-age=0，每次仍會向 edge 確認。 */
 const EDGE_MAX_AGE_SECONDS = 20;
@@ -311,6 +314,7 @@ function sanitizeGet(action: string, data: unknown): unknown {
     // 網址再驗一次 http(s)，避免上游異常資料注入。
     return sanitizeTroopsDirectory(data);
   }
+  if (action === 'listPublicWarrants') return sanitizePublicWarrants(data);
   const rows = Array.isArray(data) ? data : [];
   if (action === 'listCourseLinks') {
     const today = new Date().toISOString().slice(0, 10);

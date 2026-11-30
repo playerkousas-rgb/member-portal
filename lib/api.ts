@@ -4,11 +4,12 @@
  */
 import { resolveDistrictCode } from './district';
 import { sanitizeTroopsDirectory } from './troops';
+import { sanitizePublicWarrants } from './warrants';
 import type { VisitRequestPayload } from './visitRequest';
 import type {
   Announcement, ApiResult, CourseLink, DistrictConfig,
   DistrictTroopsDirectory, Item,
-  PublicInfo, SubmissionMeta, SubmissionResult, SystemState, Venue,
+  PublicInfo, PublicWarrant, SubmissionMeta, SubmissionResult, SystemState, Venue,
 } from './types';
 
 type UnknownRecord = Record<string, unknown>;
@@ -27,6 +28,7 @@ const CLIENT_TTL_MS: Record<string, number> = {
   listItems: 15_000,
   listCourseLinks: 60_000,
   listAnnouncements: 60_000,
+  listPublicWarrants: 60_000,
 };
 interface ReadCacheEntry { value: ApiResult<unknown>; expiresAt: number }
 const readCache = new Map<string, ReadCacheEntry>();
@@ -239,6 +241,12 @@ export const api = {
     const result = await callGet<unknown>('listDistrictTroops', {}, options);
     if (!result.ok || !result.data) return { ok: false, error: result.error };
     return { ok: true, data: sanitizeTroopsDirectory(result.data) };
+  },
+
+  listPublicWarrants: async (options?: ReadOptions): Promise<ApiResult<PublicWarrant[]>> => {
+    const result = await callGet<unknown>('listPublicWarrants', {}, options);
+    if (!result.ok) return { ok: false, error: result.error };
+    return { ok: true, data: sanitizePublicWarrants(result.data) };
   },
 
   getPublicInfo: async (options?: ReadOptions): Promise<ApiResult<PublicInfo>> => {

@@ -17,6 +17,8 @@ export interface SystemState {
   lockMessage: string;
 }
 
+export type { PublicWarrant, WarrantStatus } from './warrants';
+
 export interface SubmissionMeta {
   _website: string;
   _startedAt: number;
