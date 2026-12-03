@@ -181,7 +181,7 @@ test('SW push：沿用通告推播協定，標題同圖示唔變', async () => {
   const { handlers, calls } = loadServiceWorker();
   let push;
   handlers.push({
-    data: { json: () => ({ title: '📢 測試通告', body: '內容', url: 'https://scout-circulars.vercel.app/' }) },
+    data: { json: () => ({ title: '📢 測試通告', body: '內容', url: 'https://scout-circulars-smcm.vercel.app/' }) },
     waitUntil: (promise) => { push = promise; },
   });
   await push;

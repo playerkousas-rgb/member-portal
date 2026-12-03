@@ -243,7 +243,7 @@ npm audit
 | 服務 | 來源 |
 |---|---|
 | 📚 我的紀錄冊 | CUBSBOOK／SCOUTBOOK／VSBOOK／ROVERBOOK 四本電子紀錄冊 |
-| 📢 查看通告（含通告通知） | 通告圖書館 [scout-circulars](https://scout-circulars.vercel.app/) |
+| 📢 查看通告（含通告通知） | 通告圖書館 [scout-circulars](https://scout-circulars-smcm.vercel.app/)（後備網址；原 `scout-circulars.vercel.app` 已暫停） |
 | ✨ GEMINI 輔助系統 | [GEMINI 輔助系統](https://gemini-woad-sigma.vercel.app/) |
 | 🧰 SCOUT APP STORE | [SCOUT APP STORE](https://scoutappstore.vercel.app/)（Scout System 應用目錄） |
 

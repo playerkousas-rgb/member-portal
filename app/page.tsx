@@ -16,7 +16,8 @@ import {
   saveCardOrder,
 } from '@/lib/cardOrder';
 
-const ANNOUNCEMENT_URL = 'https://scout-circulars.vercel.app/';
+// 通告圖書館後備網址：原 scout-circulars.vercel.app 已暫停，改用 scout-circulars-smcm。
+const ANNOUNCEMENT_URL = 'https://scout-circulars-smcm.vercel.app/';
 
 interface ServiceCard {
   id: string;

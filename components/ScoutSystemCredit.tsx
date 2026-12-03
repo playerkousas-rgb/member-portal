@@ -14,7 +14,7 @@ export const SCOUT_APP_STORE_URL = SCOUT_SYSTEM_URL;
 
 export const BORROWED_SERVICES = [
   { label: '我的紀錄冊', href: '/books', external: false },
-  { label: '查看通告', href: 'https://scout-circulars.vercel.app/', external: true },
+  { label: '查看通告', href: 'https://scout-circulars-smcm.vercel.app/', external: true },
   { label: 'GEMINI 輔助系統', href: 'https://gemini-woad-sigma.vercel.app/', external: true },
   { label: 'SCOUT APP STORE', href: SCOUT_SYSTEM_URL, external: true },
 ] as const;
