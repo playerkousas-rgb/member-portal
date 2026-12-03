@@ -103,7 +103,7 @@ function asPayload(raw) {
   const fallback = {
     title: '🔔 童軍通告',
     body: '有新通告，點擊查看',
-    url: 'https://scout-circulars.vercel.app/',
+    url: 'https://scout-circulars-smcm.vercel.app/',
     tag: 'scout-circulars-personal',
   };
   if (!raw) return fallback;
@@ -147,7 +147,7 @@ self.addEventListener('push', event => {
 self.addEventListener('notificationclick', event => {
   event.notification.close();
   const target = (event.notification.data && event.notification.data.url)
-    || 'https://scout-circulars.vercel.app/';
+    || 'https://scout-circulars-smcm.vercel.app/';
   event.waitUntil((async () => {
     const absoluteTarget = new URL(target, self.location.origin).href;
     const targetOrigin = new URL(absoluteTarget).origin;

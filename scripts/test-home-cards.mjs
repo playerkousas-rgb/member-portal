@@ -79,7 +79,7 @@ test('來源標示列晒四個借用服務、Scout System 版權同原站連結'
     assert.ok(screen.getByRole('link', { name: label }), `缺少 ${label} 來源連結`);
   }
   assert.ok(screen.getAllByText(/© 2026 Scout System/).length >= 1);
-  assert.equal(screen.getByRole('link', { name: '查看通告' }).getAttribute('href'), 'https://scout-circulars.vercel.app/');
+  assert.equal(screen.getByRole('link', { name: '查看通告' }).getAttribute('href'), 'https://scout-circulars-smcm.vercel.app/');
   assert.equal(screen.getByRole('link', { name: 'GEMINI 輔助系統' }).getAttribute('rel'), 'noopener noreferrer');
   assert.equal(screen.getByRole('link', { name: 'SCOUT APP STORE' }).getAttribute('target'), '_blank');
   const brand = screen.getByRole('link', { name: 'Scout System' });
